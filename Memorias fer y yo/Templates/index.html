@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My love in code</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: sans-serif;
+    }
+    #startBtn {
+      background: #8000ff;
+      color: white;
+      padding: 20px 40px;
+      font-size: 5vw;
+      max-font-size: 2.5em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      outline: none;
+    }
+    #videoContainer, #question {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: white;
+      padding: 2vh 2vw;
+    }
+    #videoContainer video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #question h1 {
+      font-size: 4vw;
+      margin-bottom: 2vh;
+    }
+    #question button {
+      margin: 1vh;
+      padding: 2vh 4vw;
+      font-size: 3vw;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #question button.yes { background: #28a745; color: white; }
+    #question button.no { background: #dc3545; color: white; }
+
+    /* Opcional media query para móviles muy pequeños */
+    @media screen and (max-width: 480px) {
+      #startBtn { font-size: 6vw; }
+      #question h1 { font-size: 6vw; }
+      #question button { font-size: 5vw; padding: 3vh 6vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <button id="startBtn">Trust me</button>
+
+  <div id="videoContainer">
+    <video id="myVideo" src="VideoFL.mp4" autoplay playsinline muted></video>
+  </div>
+
+  <div id="question">
+    <h1>¿¿Quisieras compartir un poco más de ti conmigo??</h1>
+    <div>
+      <button class="yes" data-answer="sí">Sí</button>
+      <button class="no" data-answer="no">No</button>
+    </div>
+  </div>
+
+<script>
+  const startBtn = document.getElementById('startBtn');
+  const videoContainer = document.getElementById('videoContainer');
+  const myVideo = document.getElementById('myVideo');
+  const question = document.getElementById('question');
+
+  startBtn.addEventListener('click', () => {
+    startBtn.style.display = 'none';
+    videoContainer.style.display = 'flex';
+    myVideo.play();
+  });
+
+  myVideo.addEventListener('ended', () => {
+    videoContainer.style.display = 'none';
+    question.style.display = 'flex';
+  });
+
+  question.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const respuesta = btn.getAttribute('data-answer');
+      localStorage.setItem('miRespuesta', respuesta);
+      question.innerHTML = '<h2>Te quiero demasiado ❤️</h2><p>Tu elección: ' + respuesta + '</p>';
+    });
+  });
+</script>
+
+</body>
+</html>
